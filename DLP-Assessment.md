@@ -65,9 +65,9 @@ SentinelGo's hard rule is **no cgo, one static Go binary per platform** (see [[H
 
 | Tier | What it is | Example | Effort | Risk | Decision |
 |---|---|---|---|---|---|
-| **0: Posture** | Report whether a device is *configured* so data can leak | USB storage allowed? Removable-drive encryption enforced? Personal cloud sync client installed? AirDrop on? | Days | Very low | **Do it, as part of Compliance v1** (see [[Roadmap]]) |
-| **1: Visibility** | Detect and report events, block nothing | USB insert events; file writes to removable media (Windows event 4663 with *Audit Removable Storage* on); print jobs (PrintService/Operational event 307, when enabled); a scheduled **data-at-rest scan** that reports counts of card/ID-number matches per file | Weeks | Low to medium | **Later.** Revisit after Compliance and Enforcement v1 |
-| **2: Coarse enforcement** | Flip OS-level switches, no content awareness | Disable USB mass storage (`USBSTOR` `Start=4` on Windows, `usb-storage` blacklist on Linux); make removable drives read-only; force BitLocker To Go | Weeks | Medium | **Becomes part of Enforcement v1** as ordinary policies, not as "DLP" |
+| **0: Posture** | Report whether a device is *configured* so data can leak | USB storage allowed? Removable-drive encryption enforced? Personal cloud sync client installed? AirDrop on? | Days | Very low | **Do it, as part of desired-state compliance** (see [[Roadmap]]) |
+| **1: Visibility** | Detect and report events, block nothing | USB insert events; file writes to removable media (Windows event 4663 with *Audit Removable Storage* on); print jobs (PrintService/Operational event 307, when enabled); a scheduled **data-at-rest scan** that reports counts of card/ID-number matches per file | Weeks | Low to medium | **Later.** Revisit after desired-state compliance and enforcement |
+| **2: Coarse enforcement** | Flip OS-level switches, no content awareness | Disable USB mass storage (`USBSTOR` `Start=4` on Windows, `usb-storage` blacklist on Linux); make removable drives read-only; force BitLocker To Go | Weeks | Medium | **Becomes part of enforcement with drift correction** as ordinary policies, not as "DLP" |
 | **3: Content-aware blocking** | Block a specific file or upload because of what it contains | "Block copying any file with >5 card numbers to USB" | **Many months, per OS** | **High** | **Parked.** If ever needed, integrate with an existing product (e.g. Microsoft Purview Endpoint DLP) and report its health instead |
 
 ---
@@ -100,7 +100,7 @@ SentinelGo's hard rule is **no cgo, one static Go binary per platform** (see [[H
 Reopen this assessment if **any** of the following becomes true:
 
 - A customer or audit requires content-aware DLP *and* will not accept an integration with an existing DLP product.
-- Compliance v1 and Enforcement v1 (see [[Roadmap]]) are shipped. Tier 1 visibility then becomes a natural, low-risk extension.
+- Desired-state compliance and enforcement with drift correction (see [[Roadmap]]) are shipped. Tier 1 visibility then becomes a natural, low-risk extension.
 - The organisation adopts Microsoft Purview / Defender. Reporting their DLP health from SentinelGo is then cheap.
 - A legal and HR position on content scanning of employee devices exists.
 

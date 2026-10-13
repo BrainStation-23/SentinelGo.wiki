@@ -38,7 +38,7 @@ So "turning SentinelGo into an MDM" is **mostly new backend work**: MDM endpoint
 | **Windows** | **Mostly yes.** As SYSTEM the agent can set policy registry keys, BitLocker, firewall, Defender and USB storage directly. | No. Agent-side enforcement covers most needs. |
 | **Linux** | **Yes.** Root can configure everything; there is no MDM standard. | No. Agent-side enforcement is the only option. |
 
-So the proposal is really **"policy enforcement across the fleet"**: **MDM on macOS**, **agent-side enforcement on Windows and Linux**, all driven by one policy model (see [[Roadmap]] → *Compliance v1* and *Enforcement v1*).
+So the proposal is really **"policy enforcement across the fleet"**: **MDM on macOS**, **agent-side enforcement on Windows and Linux**, all driven by one policy model (see [[Roadmap]] → *Desired-state compliance* and *Enforcement with drift correction*).
 
 ### What MDM unlocks on macOS (examples)
 
@@ -105,7 +105,7 @@ Apple's MDM protocol is ordinary request/response HTTPS with property-list bodie
 | 2 | **Signed task execution** | Same reason. Every remote-action path must be integrity-protected before we add more powerful ones | *Security hardening* |
 | 3 | **Generic installers + enrollment tokens** | MDM installs one generic, signed `.pkg`; the per-device `config.json` zip model can't work through MDM | *Enrollment v1* |
 | 4 | **Apple Developer ID signing + notarization** (and Authenticode on Windows) | Package deployment, PPPC grants, Gatekeeper | *Platform code signing* |
-| 5 | **Policy model + compliance reporting** | Defines *what* we enforce and lets us measure drift before and after enforcement | *Compliance v1* |
+| 5 | **Policy model + compliance reporting** | Defines *what* we enforce and lets us measure drift before and after enforcement | *Desired-state compliance* |
 
 ---
 
@@ -125,6 +125,6 @@ Apple's MDM protocol is ordinary request/response HTTPS with property-list bodie
 2. ~~Does the organisation **already license an MDM** (Intune, Jamf, Kandji, …)?~~ **Answered (Oct 2026): no existing MDM**, so building our own stays the plan.
 3. Can we obtain the **MDM vendor signing certificate** and a **Developer ID**, and who owns the Apple Account (it must outlive any one employee)?
 4. Who **operates** the MDM server (on-call, certificate renewals, incident response)?
-5. Which **5–10 policies** matter most? These become the first policy set in *Compliance v1*.
+5. Which **5–10 policies** matter most? These become the first policy set in *Desired-state compliance*.
 
 If the answers turn out to be "few Macs" or an MDM is adopted elsewhere first, the plan becomes **integrate, don't build**: SentinelGo reports MDM enrollment and profile state as part of compliance.

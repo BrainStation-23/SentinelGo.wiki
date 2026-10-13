@@ -9,7 +9,7 @@ This wiki holds **process and operational knowledge**: how we work on the repo, 
 | Page | What it covers |
 |---|---|
 | [[Security & Code Scanning\|Security-and-Code-Scanning]] | Which scanners run, how alerts are triaged, workflow hardening rules, `#nosec` conventions, the PR auto-merge flow |
-| [[Roadmap]] | Where SentinelGo is heading: hardening, enrollment, compliance, enforcement, MDM; what is parked and why |
+| [[Roadmap]] | What the platform (agent + backend) does today, everything delivered since May 2026, and what comes next: hardening, enrollment, compliance, enforcement, MDM |
 | [[MDM Assessment\|MDM-Assessment]] | What MDM is, what it unlocks (especially on macOS), prerequisites, build-vs-adopt, discovery gate |
 | [[DLP Assessment\|DLP-Assessment]] | What DLP covers, what we could build by tier, and why it is deferred |
 
